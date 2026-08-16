@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Budget Buddy – Dashboard</title>
+  <meta name="description" content="Track your income and expenses easily with Budget Buddy dashboard." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-page">
+
+  <!-- ====== HEADER / NAV ====== -->
+  <header class="site-header">
+    <div class="header-brand">
+      <span class="header-icon">💰</span>
+      <span class="header-title">Budget Buddy</span>
+    </div>
+    <div class="header-user">
+      <span id="welcomeMsg" class="welcome-msg"></span>
+      <button id="logoutBtn" class="btn-logout" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="main-content">
+
+    <h2 class="dashboard-heading">My Budget Dashboard</h2>
+
+    <!-- ====== SUMMARY CARDS ====== -->
+    <section class="summary-cards" aria-label="Summary">
+      <div class="card card-income">
+        <div class="card-icon">📈</div>
+        <div class="card-info">
+          <p class="card-label">Total Income</p>
+          <p class="card-amount" id="totalIncomeDisplay">₹ 0</p>
+        </div>
+      </div>
+      <div class="card card-expense">
+        <div class="card-icon">📉</div>
+        <div class="card-info">
+          <p class="card-label">Total Expense</p>
+          <p class="card-amount" id="totalExpenseDisplay">₹ 0</p>
+        </div>
+      </div>
+      <div class="card card-balance">
+        <div class="card-icon">💳</div>
+        <div class="card-info">
+          <p class="card-label">Current Balance</p>
+          <p class="card-amount" id="balanceDisplay">₹ 0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== ADD INCOME & EXPENSE FORMS ====== -->
+    <section class="forms-row">
+
+      <!-- Add Income -->
+      <div class="form-card">
+        <h3 class="form-card-title income-title">Add Income</h3>
+
+        <div class="form-group">
+          <label for="incomeType">Income Type</label>
+          <select id="incomeType">
+            <option value="">-- Select Type --</option>
+            <option value="Salary">Salary</option>
+            <option value="Freelance">Freelance</option>
+            <option value="Business">Business</option>
+            <option value="Gift">Gift</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="incomeAmount">Amount (₹)</label>
+          <input type="number" id="incomeAmount" placeholder="Enter amount" min="1" />
+        </div>
+
+        <button id="addIncomeBtn" class="btn-income" onclick="addIncome()">Add Income</button>
+      </div>
+
+      <!-- Add Expense -->
+      <div class="form-card">
+        <h3 class="form-card-title expense-title">Add Expense</h3>
+
+        <div class="form-group">
+          <label for="expenseType">Expense Type</label>
+          <select id="expenseType">
+            <option value="">-- Select Type --</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Bills">Bills</option>
+            <option value="Education">Education</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="expenseAmount">Amount (₹)</label>
+          <input type="number" id="expenseAmount" placeholder="Enter amount" min="1" />
+        </div>
+
+        <button id="addExpenseBtn" class="btn-expense" onclick="addExpense()">Add Expense</button>
+      </div>
+
+    </section>
+
+    <!-- ====== TRANSACTION TABLES ====== -->
+    <section class="tables-row">
+
+      <!-- Income History -->
+      <div class="table-card">
+        <h3 class="table-card-title income-title">Income History</h3>
+        <div class="table-wrapper">
+          <table id="incomeTable">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date &amp; Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="incomeTableBody">
+              <!-- Rows added by JavaScript -->
+            </tbody>
+          </table>
+          <p id="noIncomeMsg" class="empty-msg">No income added yet.</p>
+        </div>
+      </div>
+
+      <!-- Expense History -->
+      <div class="table-card">
+        <h3 class="table-card-title expense-title">Expense History</h3>
+        <div class="table-wrapper">
+          <table id="expenseTable">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date &amp; Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody">
+              <!-- Rows added by JavaScript -->
+            </tbody>
+          </table>
+          <p id="noExpenseMsg" class="empty-msg">No expense added yet.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ====== EXPENSE PIE CHART ====== -->
+    <section class="chart-section">
+      <h3 class="section-title">Expense Overview</h3>
+
+      <!-- Floating tooltip shown on segment hover -->
+      <div id="chartTooltip" class="chart-tooltip"></div>
+
+      <div class="chart-container">
+        <!-- SVG donut chart rendered by JS -->
+        <div id="pieChart" class="pie-chart-wrap"></div>
+
+        <!-- Legend: category, bar, percentage, amount -->
+        <div id="chartLegend" class="chart-legend"></div>
+      </div>
+
+      <p id="noChartMsg" class="empty-msg chart-empty">No expense data available.</p>
+    </section>
+
+    <!-- ====== CLEAR ALL BUTTON ====== -->
+    <div class="clear-section">
+      <button id="clearAllBtn" class="btn-clear" onclick="clearAll()">🗑️ Clear All Transactions</button>
+    </div>
+
+  </main>
+
+  <script src="home.js"></script>
+</body>
+</html>
